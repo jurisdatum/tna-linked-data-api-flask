@@ -1,0 +1,21 @@
+{% extends 'pages/core.html' %}
+{% block content %}
+<h2>{{ label }}</h2>
+<div>
+    <table>
+        <tbody>
+            {% for key, value in data.items() %}
+            {% if value %}
+            <tr>
+                <th>{{ labels[key] }}</th>
+                <td>{{ value | format_value }}</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+        </tbody>
+    </table>
+    <nav>
+        {% include 'components/formats.html' %}
+    </nav>
+</div>
+{% endblock %}

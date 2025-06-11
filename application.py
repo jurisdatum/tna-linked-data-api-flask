@@ -1,5 +1,5 @@
 
-from datetime import date
+from datetime import date, datetime
 
 from flask import Flask, render_template, request, url_for as flask_url_for
 from flask_babel import Babel
@@ -8,6 +8,7 @@ from werkzeug.routing import BaseConverter
 
 from routes.items import items_bp
 from routes.interpretation import interp_bp
+from routes.other import other_bp
 from routes.clazz import class_bp
 from routes.defra import defra_bp
 
@@ -48,10 +49,12 @@ app.add_url_rule('/cy/id/<path:rest>', redirect_to='/cy/<rest>', endpoint='strip
 app.register_blueprint(class_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(items_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(interp_bp, name_prefix='welsh_', url_prefix='/cy')
+app.register_blueprint(other_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(defra_bp)
 app.register_blueprint(class_bp)
 app.register_blueprint(items_bp)
 app.register_blueprint(interp_bp)
+app.register_blueprint(other_bp)
 
 @app.errorhandler(404)
 def not_found(error):
@@ -62,10 +65,23 @@ def server_error(error):
     return render_template('404.html'), 500
 
 
+# filters
+
+@app.template_filter("format_value")
+def format_value(v):
+    if isinstance(v, datetime):
+        return v.strftime('%b %d, %Y')
+    if isinstance(v, (list, tuple)):
+        return ', '.join(map(str, v))
+    return v
+
+
 @app.template_filter("ukdate")
 def ukdate(value: date | None, fmt: str = '%d/%m/%Y') -> str:
     return value.strftime(fmt) if value else ''
 
+
+#
 
 @app.context_processor
 def inject_localized_url_generator():
