@@ -1,7 +1,7 @@
 
 import re
 
-from flask import Blueprint, Response, render_template
+from flask import Blueprint, Response, render_template, url_for
 from flask_babel import gettext as _
 
 from api.legislature import fetch as fetch_legislature, fetch_raw as fetch_legislature_raw
@@ -24,7 +24,9 @@ def leg(name):
     data = fetch_legislature(name)
     label = data['uri'].rsplit('/', 1)[-1]
     label = re.sub(r'(?<!^)(?=[A-Z])', ' ', label)
-    return render_template('pages/other.html', data=data, label=label, labels=LEGISLATURE_LABELS)
+    return render_template('pages/other.html',
+        class_name='Legislature',
+        data=data, label=label, labels=LEGISLATURE_LABELS, links={})
 
 
 @other_bp.route('/legislature/<name>/metadata/data.<fmt:fmt>')
@@ -46,7 +48,9 @@ MONARCH_LABELS = {
 def monarch(id):
     data = fetch_monarch(id)
     label = data['label']
-    return render_template('pages/other.html', data=data, label=label, labels=MONARCH_LABELS)
+    return render_template('pages/other.html',
+        class_name='Monarch',
+        data=data, label=label, labels=MONARCH_LABELS, links={})
 
 
 @other_bp.route('/monarch/<id>/metadata/data.<fmt:fmt>')
@@ -67,11 +71,20 @@ REIGN_LABELS = {
     "endRegnalYear":    _("End Regnal Year")
 }
 
+def make_reign_links(data, reign):
+    return {
+        'startRegnalYear': url_for('other.regnal_year', reign=reign, year=data['startRegnalYear'], _external=True),
+        'endRegnalYear': url_for('other.regnal_year', reign=reign, year=data['endRegnalYear'], _external=True)
+    }
+
 @other_bp.route('/reign/<id>/metadata', endpoint='reign')
 def reign(id):
     data = fetch_reign(id)
     label = data['label']
-    return render_template('pages/other.html', data=data, label=label, labels=REIGN_LABELS)
+    links = make_reign_links(data, id)
+    return render_template('pages/other.html',
+        class_name='Reign',
+        data=data, label=label, labels=REIGN_LABELS, links=links)
 
 
 @other_bp.route('/reign/<id>/metadata/data.<fmt:fmt>')
@@ -91,11 +104,19 @@ REGNAL_YEAR_LABELS = {
     "endDate":      _("End Date")
 }
 
+def make_regnal_year_links(data):
+    return {
+        'reign': url_for('other.reign', id=data['reign'], _external=True)
+    }
+
 @other_bp.route('/regnal/<reign>/<year>/metadata', endpoint='regnal_year')
 def regnal_year(reign, year):
     data = fetch_regnal_year(reign, year)
     label = data['label']
-    return render_template('pages/other.html', data=data, label=label, labels=REGNAL_YEAR_LABELS)
+    links = make_regnal_year_links(data)
+    return render_template('pages/other.html',
+        class_name='RegnalYear',
+        data=data, label=label, labels=REGNAL_YEAR_LABELS, links=links)
 
 
 @other_bp.route('/regnal/<reign>/<year>/metadata/data.<fmt:fmt>')
@@ -117,6 +138,13 @@ SESSION_LABELS = {
     "endRegnalYear":    _("End Regnal Year")
 }
 
+def make_session_links(data, reign):
+    return {
+        'legislature': url_for('other.legislature', name=data['legislature'], _external=True),
+        'startRegnalYear': url_for('other.regnal_year', reign=reign, year=data['startRegnalYear'], _external=True),
+        'endRegnalYear': url_for('other.regnal_year', reign=reign, year=data['endRegnalYear'], _external=True)
+    }
+
 @other_bp.route('/session/<legislature>/<reign>/<session>/metadata', endpoint='session')
 @other_bp.route('/session/EnglishParliament/tempincert/metadata', defaults={ 'legislature': 'EnglishParliament', 'reign': None, 'session': 'tempincert' }, endpoint='session-ep')
 def session(legislature, reign, session):
@@ -125,7 +153,10 @@ def session(legislature, reign, session):
     print('session', session)
     data = fetch_session(legislature, reign, session)
     label = data['label']
-    return render_template('pages/other.html', data=data, label=label, labels=SESSION_LABELS)
+    links = make_session_links(data, reign)
+    return render_template('pages/other.html',
+        class_name='Session',
+        data=data, label=label, labels=SESSION_LABELS, links=links)
 
 
 @other_bp.route('/session/<legislature>/<reign>/<session>/metadata/data.<fmt:fmt>')

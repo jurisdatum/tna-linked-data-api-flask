@@ -4,11 +4,23 @@
 <div>
     <table>
         <tbody>
+            <tr>
+                <th>{{ _('Class') }}</th>
+                <td>
+                    <a href="{{ url_for('class.class', name=class_name) }}">{{ class_name }}</a>
+                </td>
+            </tr>
             {% for key, value in data.items() %}
             {% if value %}
             <tr>
                 <th>{{ labels[key] }}</th>
-                <td>{{ value | format_value }}</td>
+                <td>
+                    {% if links[key] %}
+                    <a href="{{ links[key] }}">{{ value | format_value }}</a>
+                    {% else %}
+                    <span>{{ value | format_value }}</span>
+                    {% endif %}
+                </td>
             </tr>
             {% endif %}
             {% endfor %}

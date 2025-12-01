@@ -5,24 +5,26 @@
     <table>
         <tbody class="clazz">
             {% for key, value in clazz.items() %}
-            {% if key == 'uri' %}
+            {% if key == 'subClassOf' %}
             <tr>
-                <th>URI</th>
-                <td>{{ value }}</td>
-            </tr>
-            {% elif key == 'subClassOf' %}
-            <tr>
-                <th>{{ key }}</th>
+                <th>{{ labels[key] }}</th>
                 <td>
                     {% for parent in value -%}
                     {% if not loop.first %}, {% endif -%}
-                    <a href="{{ url_for('class.class', name=parent) }}">{{ parent }}</a>
+                    <a href="{{ parent }}">{{ parent.rpartition('/')[2] }}</a>
                     {%- endfor %}
+                </td>
+            </tr>
+            {% elif key == 'disjointWith' %}
+            <tr>
+                <th>{{ labels[key] }}</th>
+                <td>
+                    <a href="{{ value }}">{{ value.rpartition('/')[2] }}</a>
                 </td>
             </tr>
             {% else %}
             <tr>
-                <th>{{ _(key) }}</th>
+                <th>{{ labels[key] or _(key) }}</th>
                 <td>{{ value }}</td>
             </tr>
             {% endif %}
