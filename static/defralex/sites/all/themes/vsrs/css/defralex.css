@@ -50,7 +50,7 @@ div#defraBannerText p:first-of-type {font-weight: 500; color: rgba(30,30,30,1)}
 #tools .section ul .sub-item a {font-weight: 300; color: rgba(5,115,235,1)}
 
 #tools .userFunctionalElement.disabled {padding: 0; border: 0; margin: 0}
-#tools .userFunctionalElement.disabled:before {content: ""; margin: 0 0 0 12px; position: absolute; background: url('/images/close.png') no-repeat 0 center; width: 20px; height: 45px; background-size: 90%; z-index: 1}
+#tools .userFunctionalElement.disabled:before {content: ""; margin: 0 0 0 12px; position: absolute; background: url('https://www.legislation.gov.uk/images/close.png') no-repeat 0 center; width: 20px; height: 45px; background-size: 90%; z-index: 1}
 #tools .userFunctionalElement.disabled .label {font-size: 0.9rem !important; font-weight: 300 !important; line-height: 1.25em; width: 270px; box-sizing: border-box; height: 45px; vertical-align: middle; display: table-cell; padding: 5px 10px 5px 40px; background: rgba(10,100,215,1); border-radius: 3px; color: rgba(255,255,255,1)}
 
 #tools .section .extent .LegExtentRestriction {background: none; margin: 0; padding: 0; vertical-align: middle}

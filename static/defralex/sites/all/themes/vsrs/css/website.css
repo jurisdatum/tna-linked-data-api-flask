@@ -1083,17 +1083,17 @@
 		background: rgba(100,0,100,0.5); background: linear-gradient(270deg, rgba(102,0,102,0.5) 0%, rgba(102,0,102,0.2) 85%)}
 
 	#layout1 a.htmLink {
-		background: url("/images/chrome/iconSprites.gif") no-repeat 0 -1441px}
+		background: url("https://www.legislation.gov.uk/images/chrome/iconSprites.gif") no-repeat 0 -1441px}
 	#changesOverTime #timeline #timelineData ul li a:after {
-	    background: url("/images/timeline-point.png") no-repeat 5px 1px}
+	    background: url("https://www.legislation.gov.uk/images/timeline-point.png") no-repeat 5px 1px}
 	#changesOverTime #timeline #timelineData ul li.currentVersion a:after {
-	    background: url("/images/timeline-point-active.png") no-repeat 5px 1px}
+	    background: url("https://www.legislation.gov.uk/images/timeline-point-active.png") no-repeat 5px 1px}
 	#changesOverTime #timeline #timelineData ul li.currentVersion a.euexitday-deal:after, #changesOverTime #timeline #timelineData ul li.currentVersion a.euexitdayoverlay-deal:after {
 	    background: none}
 	#doc.changeLeg .interface .userFunctionalElement .background {
-		background: url("/images/chrome/iconSprites.gif") no-repeat 100% -4547px}
+		background: url("https://www.legislation.gov.uk/images/chrome/iconSprites.gif") no-repeat 100% -4547px}
 	.modWin h3:before {
-		background: url("/images/chrome/iconSprites.gif") no-repeat -4px -1954px}
+		background: url("https://www.legislation.gov.uk/images/chrome/iconSprites.gif") no-repeat -4px -1954px}
 	#footer .copyrightstatement:before {
 		background: url("https://www.legislation.gov.uk/images/ogl.png") no-repeat 0 0; background-size: 53%}
 	#per.home .welcome ul#countryLeg li a#welcome, #per.home .welcomecy ul#countryLeg li a#welcomecy, #per.home .uk ul#countryLeg li a#uk, #per.home .ukcy ul#countryLeg li a#ukcy, #per.home .scotland ul#countryLeg li a#scotland, #per.home .scotlandcy ul#countryLeg li a#scotlandcy, #per.home .wales ul#countryLeg li a#wales, #per.home .walescy ul#countryLeg li a#walescy, #per.home .ni ul#countryLeg li a#ni, #per.home .nicy ul#countryLeg li a#nicy, #per.home .eu ul#countryLeg li a#eu, #per.home .eucy ul#countryLeg li a#eucy {
@@ -1419,63 +1419,63 @@
 /* backgrounds */
 	#per.home #intro.wales #animContent .wales {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryBG/wales.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/wales.png') no-repeat, linear-gradient(0deg, rgba(13,38,39,1) 0%, rgba(13,38,39,1) 25%, rgba(0,70,70,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/wales.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/wales.png') no-repeat, linear-gradient(0deg, rgba(13,38,39,1) 0%, rgba(13,38,39,1) 25%, rgba(0,70,70,1) 100%)}
 
 	#per.home #intro.scotland #animContent .scotland {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryBG/scotland.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/scotland.png') no-repeat, linear-gradient(0deg, rgba(65,0,30,1) 0%, rgba(65,0,30,1) 25%, rgba(100,0,50,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/scotland.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/scotland.png') no-repeat, linear-gradient(0deg, rgba(65,0,30,1) 0%, rgba(65,0,30,1) 25%, rgba(100,0,50,1) 100%)}
 
 	#per.home #intro.uk #animContent .uk {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryBG/uk.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/uk.png') no-repeat, linear-gradient(0deg, rgba(160,100,35,1) 0%, rgba(160,100,35,1) 25%, rgba(235,180,50,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/uk.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/uk.png') no-repeat, linear-gradient(0deg, rgba(160,100,35,1) 0%, rgba(160,100,35,1) 25%, rgba(235,180,50,1) 100%)}
 
 	#per.home #intro.welcome #animContent .welcome {
 		background: rgba(13,38,39,1); 
-		background: rgba(2,56,90,1) url('/images/chrome/homepageCountryBG/welcome.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/welcome.png') no-repeat, linear-gradient(0deg, rgba(0,60,95,1) 0%, rgba(0,60,95,1) 25%, rgba(0,105,155,1) 100%)}
+		background: rgba(2,56,90,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/welcome.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/welcome.png') no-repeat, linear-gradient(0deg, rgba(0,60,95,1) 0%, rgba(0,60,95,1) 25%, rgba(0,105,155,1) 100%)}
 
 	#per.home #intro.ni #animContent .ni {
 		background: rgba(13,38,39,1); 
-		background: rgba(2,56,90,1) url('/images/chrome/homepageCountryBG/ni.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/ni.png') no-repeat, linear-gradient(0deg, rgba(52,42,60,1) 0%, rgba(52,42,60,1) 25%, rgba(93,81,103,1) 100%)}
+		background: rgba(2,56,90,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/ni.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/ni.png') no-repeat, linear-gradient(0deg, rgba(52,42,60,1) 0%, rgba(52,42,60,1) 25%, rgba(93,81,103,1) 100%)}
 
 	#per.home #intro.eu #animContent .eu {
 		background: rgba(119,119,119,1); 
-		background: rgba(119,119,119,1) url('/images/chrome/homepageCountryBG/eu.png') no-repeat;
-		background: url('/images/chrome/homepageCountryBG/eu.png') no-repeat, linear-gradient(0deg, rgba(41,41,41,1) 0%, rgba(41,41,41,1) 25%, rgba(101,101,101,1) 100%)}
+		background: rgba(119,119,119,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/eu.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryBG/eu.png') no-repeat, linear-gradient(0deg, rgba(41,41,41,1) 0%, rgba(41,41,41,1) 25%, rgba(101,101,101,1) 100%)}
 
 	#per.home #intro.walescy #animContent .walescy {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryWelshBG/wales.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/wales.png') no-repeat, linear-gradient(0deg, rgba(13,38,39,1) 0%, rgba(13,38,39,1) 25%, rgba(0,70,70,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/wales.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/wales.png') no-repeat, linear-gradient(0deg, rgba(13,38,39,1) 0%, rgba(13,38,39,1) 25%, rgba(0,70,70,1) 100%)}
 
 	#per.home #intro.scotlandcy #animContent .scotlandcy {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryWelshBG/scotland.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/scotland.png') no-repeat, linear-gradient(0deg, rgba(65,0,30,1) 0%, rgba(65,0,30,1) 25%, rgba(100,0,50,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/scotland.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/scotland.png') no-repeat, linear-gradient(0deg, rgba(65,0,30,1) 0%, rgba(65,0,30,1) 25%, rgba(100,0,50,1) 100%)}
 
 	#per.home #intro.ukcy #animContent .ukcy {
 		background: rgba(13,38,39,1); 
-		background: rgba(13,38,39,1) url('/images/chrome/homepageCountryWelshBG/uk.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/uk.png') no-repeat, linear-gradient(0deg, rgba(160,100,35,1) 0%, rgba(160,100,35,1) 25%, rgba(235,180,50,1) 100%)}
+		background: rgba(13,38,39,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/uk.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/uk.png') no-repeat, linear-gradient(0deg, rgba(160,100,35,1) 0%, rgba(160,100,35,1) 25%, rgba(235,180,50,1) 100%)}
 
 	#per.home #intro.welcomecy #animContent .welcomecy {
 		background: rgba(13,38,39,1); 
-		background: rgba(2,56,90,1) url('/images/chrome/homepageCountryWelshBG/welcome.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/welcome.png') no-repeat, linear-gradient(0deg, rgba(0,60,95,1) 0%, rgba(0,60,95,1) 25%, rgba(0,105,155,1) 100%)}
+		background: rgba(2,56,90,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/welcome.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/welcome.png') no-repeat, linear-gradient(0deg, rgba(0,60,95,1) 0%, rgba(0,60,95,1) 25%, rgba(0,105,155,1) 100%)}
 
 	#per.home #intro.nicy #animContent .nicy {
 		background: rgba(13,38,39,1); 
-		background: rgba(2,56,90,1) url('/images/chrome/homepageCountryWelshBG/ni.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/ni.png') no-repeat, linear-gradient(0deg, rgba(52,42,60,1) 0%, rgba(52,42,60,1) 25%, rgba(93,81,103,1) 100%)}
+		background: rgba(2,56,90,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/ni.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/ni.png') no-repeat, linear-gradient(0deg, rgba(52,42,60,1) 0%, rgba(52,42,60,1) 25%, rgba(93,81,103,1) 100%)}
 
 	#per.home #intro.eucy #animContent .eucy {
 		background: rgba(119,119,119,1); 
-		background: rgba(119,119,119,1) url('/images/chrome/homepageCountryWelshBG/eu.png') no-repeat;
-		background: url('/images/chrome/homepageCountryWelshBG/eu.png') no-repeat, linear-gradient(0deg, rgba(41,41,41,1) 0%, rgba(41,41,41,1) 25%, rgba(101,101,101,1) 100%)}
+		background: rgba(119,119,119,1) url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/eu.png') no-repeat;
+		background: url('https://www.legislation.gov.uk/images/chrome/homepageCountryWelshBG/eu.png') no-repeat, linear-gradient(0deg, rgba(41,41,41,1) 0%, rgba(41,41,41,1) 25%, rgba(101,101,101,1) 100%)}
 
 	#per.home #intro.wales div#animContent h2, #per.home #intro.walescy div#animContent h2 {
 		background-color: rgba(0,50,50,1)}
