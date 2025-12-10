@@ -8,54 +8,92 @@
                 <th>URI</th>
                 <td>{{ interp.uri }}</td>
             </tr>
+            <tr>
+                <th>{{ _('Type') }}</th>
+                <td>
+                    <ul>
+                        {% for type in interp.type %}
+                        <li>
+                            <a href="{{ type }}">{{ type }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </td>
+            </tr>
             {% if interp.shortTitle %}
             <tr>
-                <th>{{ _('Title') }}</th>
-                <td>{{ interp.shortTitle }}</td>
+                <th>{{ _('Short Title') }}</th>
+                <td>
+                    {{ interp.shortTitle.value }}
+                </td>
             </tr>
             {% endif %}
             {% if interp.longTitle %}
             <tr>
                 <th>{{ _('Long Title') }}</th>
-                <td>{{ interp.longTitle }}</td>
+                <td>{{ interp.longTitle.value }}</td>
             </tr>
             {% endif %}
             {% if interp.orderTitle %}
             <tr>
                 <th>{{ _('Order Title') }}</th>
-                <td>{{ interp.orderTitle }}</td>
+                <td>{{ interp.orderTitle.value }}</td>
+            </tr>
+            {% endif %}
+            {% if interp.statuteTitle %}
+            <tr>
+                <th>{{ _('Statute Title') }}</th>
+                <td>{{ interp.statuteTitle.value }}</td>
+            </tr>
+            {% endif %}
+            {% if interp.statuteTitleAbbreviated %}
+            <tr>
+                <th>{{ _('Statute Title Abbreviated') }}</th>
+                <td>{{ interp.statuteTitleAbbreviated.value }}</td>
+            </tr>
+            {% endif %}
+            {% if interp.alternativeStatuteTitle %}
+            <tr>
+                <th>{{ _('Alternative Statute Title') }}</th>
+                <td>{{ interp.alternativeStatuteTitle.value }}</td>
+            </tr>
+            {% endif %}
+            {% if interp.europeanUnionTitle %}
+            <tr>
+                <th>{{ _('European Union Title') }}</th>
+                <td>{{ interp.europeanUnionTitle.value }}</td>
+            </tr>
+            {% endif %}
+            {% if interp.subjectDescription %}
+            <tr>
+                <th>{{ _('Subject Description') }}</th>
+                <td>{{ interp.subjectDescription.value }}</td>
             </tr>
             {% endif %}
             <tr>
-                <th>{{ _('Language') }}</th>
-                <td>{{ interp.language }}</td>
-            </tr>
-            {% if interp.original %}
-            <tr>
-                <th>{{ _('Original') }}</th>
-                <td>{{ interp.original }}</td>
-            </tr>
-            {% endif %}
-            {% if interp.current %}
-            <tr>
-                <th>{{ _('Current') }}</th>
-                <td>{{ interp.current }}</td>
-            </tr>
-            {% endif %}
-            {% if interp.parent %}
-            <tr>
-                <th>{{ _('Parent') }}</th>
+                <th>{{ _('Language of Text') }}</th>
                 <td>
-                    <a href="{{ interp.parent }}">{{ interp.parent }}</a>
+                    <a href="{{ interp.languageOfText }}">{{ interp.languageOfText }}</a>
+                </td>
+            </tr>
+            <tr>
+                <th>{{ _('Language of Text ISO Code') }}</th>
+                <td>{{ interp.languageOfTextIsoCode }}</td>
+            </tr>
+            {% if interp.within %}
+            <tr>
+                <th>{{ _('Within') }}</th>
+                <td>
+                    <a href="{{ interp.within }}">{{ interp.within }}</a>
                 </td>
             </tr>
             {% endif %}
-            {% if interp.children %}
+            {% if interp.contains %}
             <tr>
-                <th>{{ _('Children') }}</th>
+                <th>{{ _('Contains') }}</th>
                 <td>
                     <ul>
-                        {% for child in interp.children %}
+                        {% for child in interp.contains %}
                         <li>
                             <a href="{{ child }}">{{ child }}</a>
                         </li>
@@ -65,10 +103,10 @@
             </tr>
             {% endif %}
             <tr>
-                <th>{{ _('Item') }}</th>
+                <th>{{ _('Interpretation Of') }}</th>
                 <td>
                     <table>
-                        {% set item = interp.item %}
+                        {% set item = interp.interpretationOf %}
                         {% include 'components/item.html' %}
                     </table>
                 </td>

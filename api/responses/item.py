@@ -1,24 +1,30 @@
 
 from typing import List, NotRequired, Optional, TypedDict
 
+from api.responses.value_and_language import ValueAndLanguage
+
 class Item(TypedDict):
+
     uri: str
-    type: str
+    type: List[str]
+
     year: int
+    calendarYear: str
     session: NotRequired[str]
     number: int
-    title: str
-    welshTitle: NotRequired[str]
-    citation: str
-    fullCitation: str
-    commentaryCitation: str
-    welshCitation: NotRequired[str]
-    welshFullCitation: NotRequired[str]
-    welshCommentaryCitation: NotRequired[str]
-    originalLanguages: List[str]
-    parent: NotRequired[str]
-    children: NotRequired[List[str]]
-    interpretations: NotRequired[List[str]]
+    title: List[ValueAndLanguage]
+
+    citation: List[ValueAndLanguage]
+    fullCitation: List[ValueAndLanguage]
+    commentaryCitation: List[ValueAndLanguage]
+
+    originalLanguageOfText: List[str]
+    originalLanguageOfTextIsoCode: List[str]
+
+    within: Optional[str]
+    contains: Optional[List[str]]
+
+    interpretation: List[str]
 
 
 class Meta:

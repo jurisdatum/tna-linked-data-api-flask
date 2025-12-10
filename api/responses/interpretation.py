@@ -1,15 +1,27 @@
 
-from typing import List, NotRequired, Optional, TypedDict
+from typing import List, Optional, TypedDict
 
 from api.responses.item import Item
+from api.responses.value_and_language import ValueAndLanguage
 
 class Interpretation(TypedDict):
+
     uri: str
-    language: str
-    shortTitle: Optional[str]
-    longTitle: NotRequired[str]
-    original: bool
-    current: bool
-    parent: NotRequired[str]
-    children: NotRequired[List[str]]
-    item: NotRequired[Item]
+    type: List[str]
+
+    languageOfText: str
+    languageOfTextIsoCode: str
+
+    shortTitle: Optional[ValueAndLanguage]
+    longTitle: Optional[ValueAndLanguage]
+    orderTitle: Optional[ValueAndLanguage]
+    statuteTitle: Optional[ValueAndLanguage]
+    statuteTitleAbbreviated: Optional[ValueAndLanguage]
+    alternativeStatuteTitle: Optional[ValueAndLanguage]
+    europeanUnionTitle: Optional[ValueAndLanguage]
+    subjectDescription: Optional[ValueAndLanguage]
+
+    within: Optional[str]
+    contains: Optional[List[str]]
+
+    interpretationOf: Item

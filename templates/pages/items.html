@@ -11,21 +11,50 @@
     <nav>
         {% include 'components/formats.html' %}
         <p></p>
-        <div>
-            {% if page.meta.page > 1 %}
+        <p>
+            {% if links.prev %}
             <span>
-                <a href="{{ request.host_url.rstrip('/') + request.path }}?page={{ page.meta.page - 1 }}">&lsaquo; {{ _('prev') }}</a>
+                <a href="{{ links.prev }}">&lsaquo; {{ _('prev') }}</a>
             </span>
             {% endif %}
-            {% if page.meta.page > 1 and page['items']|length == page.meta.pageSize %}
+            {% if links.prev and links.next %}
             <span> | </span>
             {% endif %}
-            {% if page['items']|length == page.meta.pageSize %}
+            {% if links.next %}
             <span>
-                <a href="{{ request.host_url.rstrip('/') + request.path }}?page={{ page.meta.page + 1 }}">{{ _('next') }} &rsaquo;</a>
+                <a href="{{ links.next }}">{{ _('next') }} &rsaquo;</a>
             </span>
             {% endif %}
-        </div>
+        </p>
+        <p>
+            <script>
+                window.tna = {
+                    links: {
+                        sort: {
+                            '-year': "{{ links['sort']['-year'] }}",
+                            'year': "{{ links['sort']['year'] }}",
+                            'title': "{{ links['sort']['title'] }}",
+                            '-title': "{{ links['sort']['-title'] }}",
+                            'citation': "{{ links['sort']['citation'] }}",
+                            '-citation': "{{ links['sort']['-citation'] }}",
+                            'number': "{{ links['sort']['number'] }}",
+                            '-number': "{{ links['sort']['-number'] }}"
+                        }
+                    }
+                };
+            </script>
+            <label>Sort by:</label>
+            <select onchange="window.location = window.tna.links.sort[this.value]">
+                <option value="-year" {% if sort == '-year' %}selected{% endif %}>Latest year first</option>
+                <option value="year" {% if sort == 'year' %}selected{% endif %}>Earliest year first</option>
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A-Z</option>
+                <option value="-title" {% if sort == '-title' %}selected{% endif %}>Title Z-A</option>
+                <option value="citation" {% if sort == 'citation' %}selected{% endif %}>Citation A-Z</option>
+                <option value="-citation" {% if sort == '-citation' %}selected{% endif %}>Citation Z-A</option>
+                <option value="number" {% if sort == 'number' %}selected{% endif %}>Lowest no. first</option>
+                <option value="-number" {% if sort == '-number' %}selected{% endif %}>Highest no. first</option>
+            </select>
+        </p>
     </nav>
 </div>
 {% endblock %}

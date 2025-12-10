@@ -1,6 +1,7 @@
 
-from flask import Blueprint, Response, render_template, request
+from urllib.parse import urlencode
 
+from flask import Blueprint, Response, render_template, request, url_for
 from flask_babel import lazy_gettext as _
 
 from api.items import fetch_items, fetch_items_format
@@ -11,19 +12,39 @@ items_bp = Blueprint('items', __name__)
 @items_bp.route('/<type>/metadata', defaults={'year': None})
 @items_bp.route('/<type>/<int:year>/metadata')
 def items(type, year):
-    page = request.args.get('page')
-    data = fetch_items(type, year, page)
+    sort = request.args.get('sort')
+    page = request.args.get('page', type=int)
+    data = fetch_items(type, year, sort, page)
     title = make_page_title(type, year)
-    query_string = '?page=' + page if page else ''
-    return render_template('pages/items.html', page=data, title=title, query_string=query_string)
+    def _make_url(sort, page = None):
+        return url_for('items.items', type=type, year=year, sort=sort, page=page, _external=True)
+    links = {
+        'prev': _make_url(sort, data['meta']['page'] - 1) if data['meta']['page'] > 1 else None,
+        'next': _make_url(sort, data['meta']['page'] + 1) if len(data['items']) == data['meta']['pageSize'] else None,
+        'sort': {
+            '-year': _make_url('-year'),
+            'year': _make_url('year'),
+            'title': _make_url('title'),
+            '-title': _make_url('-title'),
+            'citation': _make_url('citation'),
+            '-citation': _make_url('-citation'),
+            'number': _make_url('number'),
+            '-number': _make_url('-number')
+        }
+    }
+    query_string = {'sort': sort, 'page': page}
+    query_string = {k: v for k, v in query_string.items() if v is not None}
+    query_string = '?' + urlencode(query_string) if query_string else None
+    return render_template('pages/items.html', page=data, title=title, links=links, sort=sort, query_string=query_string)
 
 
 @items_bp.route('/<type>/metadata/data.<fmt:fmt>', defaults={'year': None})
 @items_bp.route('/<type>/<int:year>/metadata/data.<fmt:fmt>')
 def items_data(type, year, fmt):
-    page = request.args.get('page')
+    sort = request.args.get('sort')
+    page = request.args.get('page', type=int)
     mime = get_mimetype(fmt)
-    data = fetch_items_format(type, year, page, mime)
+    data = fetch_items_format(type, year, sort, page, mime)
     return Response(data, mimetype=mime)
 
 # labels

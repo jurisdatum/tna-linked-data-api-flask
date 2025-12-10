@@ -10,6 +10,8 @@
         tbody.item { border: thin dotted grey }
         th { text-wrap-mode: nowrap }
         th, td { vertical-align: top }
+        td > ul { margin-top: 0 }
+        td > p:first-child { margin-top: 0 }
     </style>
     <h1>{{ _('The Legislation Core Reference') }}</h1>
     {% block content %}{% endblock %}

@@ -107,6 +107,8 @@ def _interpretation_by_anything(doc_type, middle, number, version, welsh = False
     title = interp.get('shortTitle')
     if title is None:
         title = interp.get('longTitle')
+    if title is not None:
+        title = title.get('value')
     return render_template('pages/interpretation.html', interp=interp, title=title)
 
 

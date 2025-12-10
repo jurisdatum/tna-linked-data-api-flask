@@ -6,7 +6,13 @@
     <tr>
         <th>{{ _('Type') }}</th>
         <td>
-            <a href="{{ url_for('class.class', name=item.type) }}">{{ item.type }}</a>
+            <ul>
+                {% for type in item.type %}
+                <li>
+                    <a href="{{ type }}">{{ type }}</a>
+                </li>
+                {% endfor %}
+            </ul>
         </td>
     </tr>
     {% if item.session %}
@@ -19,6 +25,12 @@
         <th>{{ _('Year') }}</th>
         <td>{{ item.year }}</td>
     </tr>
+    <tr>
+        <th>{{ _('Calendar Year') }}</th>
+        <td>
+            <span>{{ item.calendarYear }}</span>
+        </td>
+    </tr>
     {% if item.number %}
     <tr>
         <th>{{ _('Number') }}</th>
@@ -26,49 +38,89 @@
     </tr>
     {% endif %}
     <tr>
-        <th>{{ _('English Title') if item.welshTitle else _('Title') }}</th>
-        <td>{{ item.title }}</td>
+        <th>{{ _('Title') }}</th>
+        <td>
+            {% for title in item.title %}
+            <p>{{ title.value }}</p>
+            {% endfor %}
+        </td>
     </tr>
-    {% if item.welshTitle %}
     <tr>
-        <th>{{ _('Welsh Title') }}</th>
-        <td>{{ item.welshTitle }}</td>
+        <th>{{ _('Original Language of Text') }}</th>
+        <td>
+            {% for lang in item.originalLanguageOfText %}
+            <p>
+                <a href="{{ lang }}">{{ lang }}</a>
+            </p>
+            {% endfor %}
+        </td>
+    </tr>
+    <tr>
+        <th>{{ _('Original Language of Text ISO Code') }}</th>
+        <td>
+            {% for lang in item.originalLanguageOfTextIsoCode %}
+            <p>{{ lang }}</p>
+            {% endfor %}
+        </td>
+    </tr>
+    <tr>
+        <th>{{ _('Citation') }}</th>
+        <td>
+            {% for cite in item.citation %}
+            <p>{{ cite.value }}</p>
+            {% endfor %}
+        </td>
+    </tr>
+    <tr>
+        <th>{{ _('Full Citation') }}</th>
+        <td>
+            {% for cite in item.fullCitation %}
+            <p>{{ cite.value }}</p>
+            {% endfor %}
+        </td>
+    </tr>
+    {% if item.commentaryCitation %}
+    <tr>
+        <th>{{ _('Commentary Citation') }}</th>
+        <td>
+            {% for cite in item.commentaryCitation %}
+            <p>{{ cite.value }}</p>
+            {% endfor %}
+        </td>
+    </tr>
+    {% endif %}
+    {% if item.within %}
+    <tr>
+        <th>{{ _('Within') }}</th>
+        <td>
+            <a href="{{ item.within }}">{{ item.within }}</a>
+        </td>
+    </tr>
+    {% endif %}
+    {% if item.contains %}
+    <tr>
+        <th>{{ _('Contains') }}</th>
+        <td>
+            <ul>
+                {% for child in item.contains %}
+                <li>
+                    <a href="{{ child }}">{{ child }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </td>
     </tr>
     {% endif %}
     <tr>
-        <th>{{ _('Original Languages') }}</th>
-        <td>{{ ', '.join(item.originalLanguages) }}</td>
+        <th>{{ _('Interpretation') }}</th>
+        <td>
+            <ul>
+                {% for interp in item.interpretation %}
+                <li>
+                    <a href="{{ interp }}">{{ interp }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </td>
     </tr>
-    <tr>
-        <th>{{ _('English Citation') if item.welshCitation else _('Citation') }}</th>
-        <td>{{ item.citation }}</td>
-    </tr>
-    {% if item.welshCitation %}
-    <tr>
-        <th>{{ _('Welsh Citation') }}</th>
-        <td>{{ item.welshCitation }}</td>
-    </tr>
-    {% endif %}
-    <tr>
-        <th>{{ _('English Full Citation') if item.welshFullCitation else _('Full Citation') }}</th>
-        <td>{{ item.fullCitation }}</td>
-    </tr>
-    {% if item.welshFullCitation %}
-    <tr>
-        <th>{{ _('Welsh Full Citation') }}</th>
-        <td>{{ item.welshFullCitation }}</td>
-    </tr>
-    {% endif %}
-    {% if item.commentaryCitation != item.fullCitation %}
-    <tr>
-        <th>{{ _('English Commentary Citation') if item.welshCommentaryCitation else _('Commentary Citation') }}</th>
-        <td>{{ item.commentaryCitation }}</td>
-    </tr>
-    {% endif %}
-    {% if item.welshCommentaryCitation and item.welshCommentaryCitation != item.welshFullCitation %}
-    <tr>
-        <th>{{ _('Welsh Commentary Citation') }}</th>
-        <td>{{ item.welshCommentaryCitation }}</td>
-    </tr>
-    {% endif %}
 </tbody>
