@@ -1,7 +1,7 @@
 
 import re
 
-from flask import Blueprint, Response, render_template, url_for
+from flask import Blueprint, Response, render_template
 from flask_babel import gettext as _
 
 from api.legislature import fetch as fetch_legislature, fetch_raw as fetch_legislature_raw

@@ -9,7 +9,7 @@ from werkzeug.routing import BaseConverter
 from routes.items import items_bp
 from routes.interpretation import interp_bp
 from routes.other import other_bp
-from routes.clazz import class_bp
+from routes.definition import definition_bp
 from routes.defra import defra_bp
 
 
@@ -46,12 +46,12 @@ def inject_get_locale():
 app.add_url_rule('/id/<path:rest>', redirect_to='/<rest>', endpoint='strip_id')
 app.add_url_rule('/cy/id/<path:rest>', redirect_to='/cy/<rest>', endpoint='strip_id_cy')
 
-app.register_blueprint(class_bp, name_prefix='welsh_', url_prefix='/cy')
+app.register_blueprint(definition_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(items_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(interp_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(other_bp, name_prefix='welsh_', url_prefix='/cy')
 app.register_blueprint(defra_bp)
-app.register_blueprint(class_bp)
+app.register_blueprint(definition_bp)
 app.register_blueprint(items_bp)
 app.register_blueprint(interp_bp)
 app.register_blueprint(other_bp)

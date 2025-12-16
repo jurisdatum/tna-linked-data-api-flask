@@ -2,11 +2,11 @@
 from flask import Blueprint, Response, render_template
 from flask_babel import gettext as _
 
-from api.clazz import fetch_class, fetch_class_format
+from api.definition import fetch_class, fetch_class_format
 from routes.interpretation import get_mimetype
 from routes.other import complete_fields
 
-class_bp = Blueprint('class', __name__)
+definition_bp = Blueprint('definition', __name__)
 
 DEF_FIELDS = [
     { 'key': 'uri' },
@@ -21,15 +21,15 @@ DEF_FIELDS = [
 ]
 complete_fields(DEF_FIELDS)
 
-@class_bp.route('/def/legislation/<name>', endpoint='class')
-def clazz(name):
+@definition_bp.route('/def/legislation/<name>', endpoint='definition')
+def definition(name):
     data = fetch_class(name)
     return render_template('pages/other.html',
         fields=DEF_FIELDS, data=data)
 
 
-@class_bp.route('/def/legislation/<name>/data.<fmt:fmt>')
-def clazz_data(name, fmt):
+@definition_bp.route('/def/legislation/<name>/data.<fmt:fmt>')
+def definition_data(name, fmt):
     mime = get_mimetype(fmt)
     data = fetch_class_format(name, mime)
     return Response(data, mimetype=mime)

@@ -2,7 +2,7 @@
 from api.api import get, get_json
 
 def make_class_url(name: str) -> str:
-    return '/ld/class/' + name
+    return '/ld/def/' + name
 
 
 def fetch_class(name: str) -> dict:
