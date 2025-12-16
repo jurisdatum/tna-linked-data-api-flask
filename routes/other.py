@@ -13,11 +13,33 @@ from routes.interpretation import get_mimetype
 
 other_bp = Blueprint('other', __name__)
 
+def complete_fields(fields):
+    for field in fields:
+        if field['key'] == 'uri':
+            field['label'] = _('URI')
+        elif 'label' not in field:
+            label = field['key']
+            label = label[:1].upper() + label[1:]
+            label = re.sub(r'(?<!^)(?=[A-Z])', ' ', label)
+            field['label'] = _(label)
+        if field['key'] == 'uri':
+            continue
+        if field['key'] == 'type':
+            continue
+        if field['key'] == 'label':
+            continue
+        if field['key'] == 'comment':
+            continue
+        if 'iri' not in field:
+            field['iri'] = 'http://www.legislation.gov.uk/def/legislation/' + field['key']
+
 # legislature
 
-LEGISLATURE_LABELS = {
-    "uri":    _("URI")
-}
+LEGISLATURE_FIELDS = [
+    { 'key': 'uri' },
+    { 'key': 'type', 'link': True }
+]
+complete_fields(LEGISLATURE_FIELDS)
 
 @other_bp.route('/legislature/<name>/metadata', endpoint='legislature')
 def leg(name):
@@ -25,8 +47,7 @@ def leg(name):
     label = data['uri'].rsplit('/', 1)[-1]
     label = re.sub(r'(?<!^)(?=[A-Z])', ' ', label)
     return render_template('pages/other.html',
-        class_name='Legislature',
-        data=data, label=label, labels=LEGISLATURE_LABELS, links={})
+        label=label, fields=LEGISLATURE_FIELDS, data=data)
 
 
 @other_bp.route('/legislature/<name>/metadata/data.<fmt:fmt>')
@@ -37,20 +58,21 @@ def leg_data(name, fmt):
 
 # monarch
 
-MONARCH_LABELS = {
-    "uri":    _("URI"),
-    "label":  _("Label"),
-    "name":   _("Name"),
-    "number": _("Number")
-}
+MONARCH_FIELDS = [
+    { 'key': 'uri' },
+    { 'key': 'type', 'link': True },
+    { 'key': 'label' },
+    { 'key': 'regnalName' },
+    { 'key': 'regnalNumber' }
+]
+complete_fields(MONARCH_FIELDS)
+
 
 @other_bp.route('/monarch/<id>/metadata', endpoint='monarch')
 def monarch(id):
     data = fetch_monarch(id)
-    label = data['label']
     return render_template('pages/other.html',
-        class_name='Monarch',
-        data=data, label=label, labels=MONARCH_LABELS, links={})
+        fields=MONARCH_FIELDS, data=data)
 
 
 @other_bp.route('/monarch/<id>/metadata/data.<fmt:fmt>')
@@ -61,30 +83,28 @@ def monarch_data(id, fmt):
 
 # reign
 
-REIGN_LABELS = {
-    "uri":              _("URI"),
-    "label":            _("Label"),
-    "monarchs":         _("Monarchs"),
-    "startDate":        _("Start Date"),
-    "endDate":          _("End Date"),
-    "startRegnalYear":  _("Start Regnal Year"),
-    "endRegnalYear":    _("End Regnal Year")
-}
+REIGN_FIELDS = [
+    { 'key': 'uri' },
+    { 'key': 'type', 'link': True },
+    { 'key': 'label' },
+    { 'key': 'monarch', 'link': True },
+    { 'key': 'startDate' },
+    { 'key': 'endDate' },
+    { 'key': 'startCalendarYear' },
+    { 'key': 'endCalendarYear' },
+    { 'key': 'startRegnalYear', 'link': True },
+    { 'key': 'endRegnalYear', 'link': True },
+    { 'key': 'overlapsCalendarYear', 'ignore': True },
+    { 'key': 'overlapsRegnalYear', 'ignore': True }
+]
+complete_fields(REIGN_FIELDS)
 
-def make_reign_links(data, reign):
-    return {
-        'startRegnalYear': url_for('other.regnal_year', reign=reign, year=data['startRegnalYear'], _external=True),
-        'endRegnalYear': url_for('other.regnal_year', reign=reign, year=data['endRegnalYear'], _external=True)
-    }
 
 @other_bp.route('/reign/<id>/metadata', endpoint='reign')
 def reign(id):
     data = fetch_reign(id)
-    label = data['label']
-    links = make_reign_links(data, id)
     return render_template('pages/other.html',
-        class_name='Reign',
-        data=data, label=label, labels=REIGN_LABELS, links=links)
+        fields=REIGN_FIELDS, data=data)
 
 
 @other_bp.route('/reign/<id>/metadata/data.<fmt:fmt>')
@@ -96,27 +116,36 @@ def reign_data(id, fmt):
 # regnal year
 
 REGNAL_YEAR_LABELS = {
-    "uri":              _("URI"),
-    "label":        _("Label"),
-    "reign":        _("Reign"),
-    "yearOfReign":  _("Year of Reign"),
-    "startDate":    _("Start Date"),
-    "endDate":      _("End Date")
+    "uri":                  _("URI"),
+    "type":                 _("Type"),
+    "label":                _("Label"),
+    "reign":                _("Reign"),
+    "yearOfReign":          _("Year of Reign"),
+    "startDate":            _("Start Date"),
+    "endDate":              _("End Date"),
+    "startCalendarYear":    _("Start Calendar Year"),
+    "endCalendarYear":      _("End Calendar Year"),
+    "overlapsCalendarYear": _("Overlaps Calendar Year")
 }
-
-def make_regnal_year_links(data):
-    return {
-        'reign': url_for('other.reign', id=data['reign'], _external=True)
-    }
+REGNAL_YEAR_FIELDS = [
+    { 'key': 'uri' },
+    { 'key': 'type', 'link': True },
+    { 'key': 'label' },
+    { 'key': 'reign', 'link': True },
+    { 'key': 'yearOfReign' },
+    { 'key': 'startDate' },
+    { 'key': 'endDate' },
+    { 'key': 'startCalendarYear' },
+    { 'key': 'endCalendarYear' },
+    { 'key': 'overlapsCalendarYear', 'ignore': True }
+]
+complete_fields(REGNAL_YEAR_FIELDS)
 
 @other_bp.route('/regnal/<reign>/<year>/metadata', endpoint='regnal_year')
 def regnal_year(reign, year):
     data = fetch_regnal_year(reign, year)
-    label = data['label']
-    links = make_regnal_year_links(data)
     return render_template('pages/other.html',
-        class_name='RegnalYear',
-        data=data, label=label, labels=REGNAL_YEAR_LABELS, links=links)
+        fields=REGNAL_YEAR_FIELDS, data=data)
 
 
 @other_bp.route('/regnal/<reign>/<year>/metadata/data.<fmt:fmt>')
@@ -127,36 +156,25 @@ def regnal_year_data(reign, year, fmt):
 
 # session
 
-SESSION_LABELS = {
-    "uri":              _("URI"),
-    "label":            _("Label"),
-    "description":      _("Description"),
-    "legislature":      _("Legislature"),
-    "startDate":        _("Start Date"),
-    "endDate":          _("End Date"),
-    "startRegnalYear":  _("Start Regnal Year"),
-    "endRegnalYear":    _("End Regnal Year")
-}
-
-def make_session_links(data, reign):
-    return {
-        'legislature': url_for('other.legislature', name=data['legislature'], _external=True),
-        'startRegnalYear': url_for('other.regnal_year', reign=reign, year=data['startRegnalYear'], _external=True),
-        'endRegnalYear': url_for('other.regnal_year', reign=reign, year=data['endRegnalYear'], _external=True)
-    }
+SESSION_FIELDS = [
+    { 'key': 'uri' },
+    { 'key': 'type', 'link': True },
+    { 'key': 'label' },
+    { 'key': 'comment' },
+    { 'key': 'sessionOf', 'link': True },
+    { 'key': 'startDate' },
+    { 'key': 'endDate' },
+    { 'key': 'startRegnalYear', 'link': True },
+    { 'key': 'endRegnalYear', 'link': True }
+]
+complete_fields(SESSION_FIELDS)
 
 @other_bp.route('/session/<legislature>/<reign>/<session>/metadata', endpoint='session')
 @other_bp.route('/session/EnglishParliament/tempincert/metadata', defaults={ 'legislature': 'EnglishParliament', 'reign': None, 'session': 'tempincert' }, endpoint='session-ep')
 def session(legislature, reign, session):
-    print('legislature', legislature)
-    print('reign', reign)
-    print('session', session)
     data = fetch_session(legislature, reign, session)
-    label = data['label']
-    links = make_session_links(data, reign)
     return render_template('pages/other.html',
-        class_name='Session',
-        data=data, label=label, labels=SESSION_LABELS, links=links)
+        fields=SESSION_FIELDS, data=data)
 
 
 @other_bp.route('/session/<legislature>/<reign>/<session>/metadata/data.<fmt:fmt>')

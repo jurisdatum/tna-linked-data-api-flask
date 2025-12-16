@@ -1,26 +1,47 @@
 {% extends 'pages/core.html' %}
 {% block content %}
-<h2>{{ label }}</h2>
+<h2>{{ label or data['label'] }}</h2>
 <div>
     <table>
         <tbody>
+            {% for field in fields %}
+            {% set value = data[field.key] %}
+            {% if field.ignore %}
+            {% elif value %}
             <tr>
-                <th>{{ _('Class') }}</th>
+                <th>
+                    {% if field.iri %}
+                    <a href="{{ field.iri }}">{{ field.label }}</a>
+                    {% else %}
+                    <span>{{ field.label }}</span>
+                    {% endif %}
+                </th>
                 <td>
-                    <a href="{{ url_for('class.class', name=class_name) }}">{{ class_name }}</a>
+                {% if value is sequence and value is not string %}
+                    {% for value in value %}
+                    <div>
+                        {% if field.link %}
+                        <a href="{{ value }}">{{ value }}</a>
+                        {% else %}
+                        <span>{{ value | format_value }}</span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% elif field.link %}
+                    <a href="{{ value }}">{{ value }}</a>
+                {% else %}
+                    <span>{{ value | format_value }}</span>
+                {% endif %}
                 </td>
             </tr>
-            {% for key, value in data.items() %}
+            {% endif %}
+            {% endfor %}
+            {% set known_keys = fields | map(attribute='key') | list %}
+            {% for key, value in data.items() if key not in known_keys %}
             {% if value %}
             <tr>
-                <th>{{ labels[key] }}</th>
-                <td>
-                    {% if links[key] %}
-                    <a href="{{ links[key] }}">{{ value | format_value }}</a>
-                    {% else %}
-                    <span>{{ value | format_value }}</span>
-                    {% endif %}
-                </td>
+                <th>{{ key }}</th>
+                <td>{{ value | format_value }}</td>
             </tr>
             {% endif %}
             {% endfor %}

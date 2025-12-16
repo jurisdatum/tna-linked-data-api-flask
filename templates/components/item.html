@@ -18,7 +18,9 @@
     {% if item.session %}
     <tr>
         <th>{{ _('Session') }}</th>
-        <td>{{ item.session }}</td>
+        <td>
+            <a href="{{ item.session }}">{{ item.session }}</a>
+        </td>
     </tr>
     {% endif %}
     <tr>
