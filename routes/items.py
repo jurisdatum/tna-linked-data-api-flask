@@ -89,5 +89,5 @@ plural_type_labels = {
 
 def make_page_title(type, year):
     if not year:
-        return plural_type_labels[type]
-    return plural_type_labels[type] + ' ' + _('from') + ' ' + str(year)
+        return plural_type_labels.get(type, type)
+    return plural_type_labels.get(type, type) + ' ' + _('from') + ' ' + str(year)
